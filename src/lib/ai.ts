@@ -82,7 +82,15 @@ async function postJson(url: string, body: unknown, headers: Record<string, stri
   if (!r.ok) {
     const msg = data?.error?.message || data?.error || r.statusText;
     if (r.status === 401 || r.status === 403) throw new Error(`Schlüssel abgelehnt (${r.status}). Bitte in den Einstellungen prüfen.`);
-    if (r.status === 429) throw new Error('Zu viele Anfragen oder Guthaben aufgebraucht (429).');
+    if (r.status === 429) {
+      const detail = typeof msg === 'string' ? msg : JSON.stringify(msg);
+      const noCredit = /quota|credit|billing|balance|insufficient|exceeded your current/i.test(detail);
+      throw new Error(
+        noCredit
+          ? `Kein Guthaben bzw. Kontingent beim Anbieter aufgeladen (429). Bitte im Konto des Anbieters Guthaben hinzufügen. Meldung: ${detail}`
+          : `Zu viele Anfragen in kurzer Zeit (429). Kurz warten und erneut versuchen. Meldung: ${detail}`,
+      );
+    }
     throw new Error(`Fehler ${r.status}: ${typeof msg === 'string' ? msg : JSON.stringify(msg)}`);
   }
   return data;
