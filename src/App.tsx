@@ -318,7 +318,8 @@ function Abos({
                     </span>
                     <span className="cost">
                       <b>{eur(s.amount)}</b>
-                      <span className="muted">/ {cycleInfo(s.cycle).per}{s.cycle !== 'month' ? ` · ${eur(monthly(s))}/Monat` : ''}</span>
+                      <span className="muted">/ {cycleInfo(s.cycle).per}</span>
+                      {s.cycle !== 'month' && <span className="muted permo">{eur(monthly(s))}/Monat</span>}
                     </span>
                   </button>
                   <div className="ops">
@@ -411,7 +412,7 @@ function Stats({ subs }: { subs: Sub[] }) {
                 <li key={c.sub.id + i} className={c.date > t ? 'plan' : ''}>
                   <span className="linkrow">
                     <span className="when">{fmtShort(c.date)}</span>
-                    <span className="name"><i style={{ background: categoryOf(c.sub.category).color }} />{c.sub.name}{c.date > t && <small className="muted"> geplant</small>}</span>
+                    <span className="name"><i style={{ background: categoryOf(c.sub.category).color }} /><span className="nm">{c.sub.name}{c.date > t && <small className="muted tag">geplant</small>}</span></span>
                     <span className="amt">{eur(c.amount)}</span>
                   </span>
                 </li>
