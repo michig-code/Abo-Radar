@@ -449,3 +449,4 @@ input:focus, select:focus { outline: none; border-color: var(--acc); box-shadow:
 @media (max-width: 700px) {
   .tabs { background: light-dark(rgba(255, 255, 255, .82), rgba(8, 38, 50, .9)); }
 }
+.build { text-align: center; margin: 8px 0 0; }

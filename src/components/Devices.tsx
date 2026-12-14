@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import QRCode from 'qrcode';
-import { cloud, store } from '../lib/store';
+import { cloud, cloudInfo, store } from '../lib/store';
 
 type Dev = Awaited<ReturnType<typeof store.devices>>[number];
 
@@ -56,7 +56,10 @@ export function Devices({ initialCode, paired }: { initialCode: string; paired: 
       setCode(c);
       void loadDevs();
     } catch (e) {
-      setMsg({ t: 'err', m: 'Code konnte nicht erstellt werden: ' + (e as Error).message });
+      setMsg({
+        t: 'err',
+        m: `Code konnte nicht erstellt werden: ${(e as Error).message} · Eingetragene Adresse: ${cloudInfo.raw} · benutzt: ${cloudInfo.used}`,
+      });
     } finally {
       setBusy(false);
     }

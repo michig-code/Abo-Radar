@@ -33,6 +33,13 @@ const url = rawUrl
     })()
   : undefined;
 const key = (import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined)?.trim();
+/** Für die Fehlersuche: welche Adresse die App benutzt (nicht geheim). */
+export const cloudInfo = {
+  raw: (rawUrl || '(leer)').slice(0, 60),
+  used: url || '(ungültig)',
+  keySet: !!key,
+};
+
 export const cloud: SupabaseClient | null =
   url && key ? createClient(url, key, { auth: { persistSession: false } }) : null;
 

@@ -119,6 +119,7 @@ export default function App() {
           <>
             <Devices initialCode={pair} paired={!!st.token} />
             <div className="grid2"><AiSettingsCard synced={!!st.token} /></div>
+            <p className="muted small build">Version {__BUILD__} UTC</p>
           </>
         )}
       </main>
