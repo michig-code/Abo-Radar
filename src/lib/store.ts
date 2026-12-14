@@ -21,8 +21,18 @@ export interface Settings {
 }
 const DEFAULT_SETTINGS: Settings = { ai: { provider: 'anthropic', keys: {}, models: {} }, updatedAt: 0 };
 
-const url = import.meta.env.VITE_SUPABASE_URL as string | undefined;
-const key = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
+// Nur https://xxxx.supabase.co verwenden: Pfade wie /rest/v1/ und Leerzeichen abschneiden
+const rawUrl = (import.meta.env.VITE_SUPABASE_URL as string | undefined)?.trim();
+const url = rawUrl
+  ? (() => {
+      try {
+        return new URL(rawUrl.startsWith('http') ? rawUrl : `https://${rawUrl}`).origin;
+      } catch {
+        return undefined;
+      }
+    })()
+  : undefined;
+const key = (import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined)?.trim();
 export const cloud: SupabaseClient | null =
   url && key ? createClient(url, key, { auth: { persistSession: false } }) : null;
 
